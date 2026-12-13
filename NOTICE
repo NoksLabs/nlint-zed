@@ -1,0 +1,9 @@
+nlint for Zed
+Copyright 2026 NoksLabs LTD
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The extension in src/ follows effect-tsrs-lsp (https://github.com/NoksLabs/effect-tsrs-lsp),
+which is adapted from zed-effect-tsgo (https://github.com/RATIU5/zed-effect-tsgo),
+Copyright 2026 RATIU5, itself based on the tsgo extension, Copyright 2026 Zed
+Industries, Inc. The download logic follows the GLSL extension in the Zed repository,
+Copyright Zed Industries, Inc. All are licensed under the Apache License, Version 2.0.

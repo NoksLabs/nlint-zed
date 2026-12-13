@@ -1,0 +1,28 @@
+name: CI
+
+# Builds the extension the way the Zed extension registry does: Rust 1.90, wasm32-wasip2.
+# Actions are pinned by commit; the comment names the release.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.90 --profile minimal --component rustfmt,clippy --target wasm32-wasip2
+      - run: cargo +1.90 fmt --check
+      - run: cargo +1.90 clippy --release --locked --target wasm32-wasip2 -- -D warnings
+      - run: cargo +1.90 build --release --locked --target wasm32-wasip2

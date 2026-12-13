@@ -1,0 +1,15 @@
+[package]
+name = "nlint-zed"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "Zed extension that runs `nlint lsp` as a language server for Rust"
+license = "Apache-2.0"
+repository = "https://github.com/NoksLabs/nlint-zed"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+zed_extension_api = "0.7.0"

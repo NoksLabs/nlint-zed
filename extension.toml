@@ -1,0 +1,23 @@
+id = "nlint-lsp"
+name = "nlint"
+description = "Rust linting with nlint: live diagnostics and quick fixes from `nlint lsp`, next to rust-analyzer."
+version = "0.1.0"
+schema_version = 1
+authors = ["NoksLabs"]
+repository = "https://github.com/NoksLabs/nlint-zed"
+
+[language_servers.nlint]
+name = "nlint"
+languages = ["Rust"]
+
+# Runs `<nlint on PATH> --version` at server start, to refuse a build without `nlint lsp`.
+[[capabilities]]
+kind = "process:exec"
+command = "*"
+args = ["--version"]
+
+# The release binary and SHA256SUMS, when nlint is not on PATH.
+[[capabilities]]
+kind = "download_file"
+host = "github.com"
+path = ["NoksLabs", "nlint", "**"]
